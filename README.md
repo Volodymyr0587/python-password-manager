@@ -25,7 +25,7 @@ No SQLCipher, external database server, or OpenSSL command-line utility is requi
 ## Installation
 
 ```bash
-git clone https://github.com/USERNAME/python-password-manager.git
+git clone https://github.com/Volodymyr0587/python-password-manager.git
 cd python-password-manager
 
 python3 -m venv .venv
@@ -60,23 +60,37 @@ The list and search views do not reveal passwords. Use **View password** to reve
 
 ## Storage location
 
-Default:
+By default, the SQLite database is stored in the `data/` directory in the project root:
 
 ```text
-~/.local/share/python-password-manager/vault.db
+python-password-manager/
+└── data/
+    └── vault.db
 ```
 
-Override the data directory:
+The application uses the following environment variables to customize the storage location:
+
+**Override the data directory:**
 
 ```bash
 PPM_DATA_DIR="$HOME/my-vault" python password_manager.py
 ```
 
-Or specify the exact database file:
+The database will be stored at:
+
+```text
+$HOME/my-vault/vault.db
+```
+
+**Specify a custom database file:**
 
 ```bash
 PPM_DB_PATH="$HOME/my-vault/custom.db" python password_manager.py
 ```
+
+`PPM_DB_PATH` takes precedence over `PPM_DATA_DIR` when determining the database file location.
+
+The `data/` directory is excluded from Git to prevent accidentally committing the database containing sensitive information.
 
 The application attempts to set the data directory permissions to `700` and database file permissions to `600` on POSIX systems. Keep the encrypted database backed up; losing the master password means the vault cannot be unlocked.
 
