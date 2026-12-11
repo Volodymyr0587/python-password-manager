@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local vaults and SQLite artifacts
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+vault/
+# Local database and sensitive data
+data/
+
+# Environment files
+.env
